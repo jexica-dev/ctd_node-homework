@@ -1,4 +1,5 @@
 const { defineConfig } = require('eslint/config');
+const pluginJest = require('eslint-plugin-jest');
 const js = require('@eslint/js');
 const globals = require('globals');
 
