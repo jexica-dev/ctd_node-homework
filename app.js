@@ -26,10 +26,8 @@ app.use(
 );
 
 app.use(helmet());
-app.use(express.json());
+app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
-
-// converts Express 5's read-only req.query getter into a writable object so the xss() sanitizer middleware can overwrite and sanitize URL query parameters without crashing the server.
 
 app.use((req, res, next) => {
   Object.defineProperty(req, 'query', {
