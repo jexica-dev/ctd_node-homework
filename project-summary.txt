@@ -1,0 +1,37 @@
+https://ctd-node-homework.onrender.com
+
+Extra Back-End Features
+
+In addition to the core authentication and task CRUD endpoints, I implemented an analytics and search layer (/api/analytics) and a bulk task creation endpoint (/api/tasks/bulk).
+
+How to Test:
+First, authenticate via POST /api/users/register (with header X-Recaptcha-Test) or POST /api/users/logon to receive the httpOnly jwt cookie and csrfToken. Include the jwt cookie on all requests below, and include the X-CSRF-TOKEN header on POST requests.
+
+1. Bulk Task Creation
+- Endpoint: POST /api/tasks/bulk
+- Headers: Content-Type: application/json, X-CSRF-TOKEN: <csrfToken>
+- Body:
+  {
+    "tasks": [
+      { "title": "Review PR feedback", "priority": "high" },
+      { "title": "Update project summary", "priority": "medium" }
+    ]
+  }
+- Description: Creates multiple tasks for the authenticated user in a single request.
+
+2. Per-User Task Analytics
+- Endpoint: GET /api/analytics/users/:id
+- Example: GET /api/analytics/users/1
+- Description: Returns task completion statistics, priority breakdowns, and weekly progress for the specified user ID.
+
+3. Paginated User Listing with Stats
+- Endpoint: GET /api/analytics/users
+- Query Parameters (optional): page (default: 1), limit (default: 10)
+- Example: GET /api/analytics/users?page=1&limit=5
+- Description: Returns a paginated list of users with their task statistics and pagination metadata.
+
+4. Task Search
+- Endpoint: GET /api/analytics/tasks/search
+- Query Parameters: q (search keyword)
+- Example: GET /api/analytics/tasks/search?q=PR
+- Description: Uses a parameterized raw SQL query to search across task titles.
