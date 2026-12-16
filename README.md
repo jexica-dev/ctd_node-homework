@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Getting Started with Node Development
 
 Welcome to Code the Dream's Node/Express class!
